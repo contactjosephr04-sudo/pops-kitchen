@@ -55,7 +55,30 @@ textarea{width:100%;font-size:17px}button[aria-pressed=true]{color:var(--red)}
 body{overflow-x:hidden}
 body:before{width:calc(100% + 24px);margin-left:-12px;transform-origin:top center;animation:breeze 5.6s ease-in-out infinite}
 @keyframes breeze{0%,100%{transform:skewX(-5deg) scaleY(1)}33%{transform:skewX(10deg) scaleY(.84)}52%{transform:skewX(3deg) scaleY(1.04)}72%{transform:skewX(7deg) scaleY(.94)}}
-@media(prefers-reduced-motion:reduce){body:before{animation:none}}</style><body><main><article><div class="tile"></div><div class="home"><header><img src="pop.webp" alt="Pop in a chef’s hat"><div><small>Welcome to</small><h1>Pop’s Kitchen</h1></div></header><div class="grid"><a href="lunch.html">Lunch</a><a href="dinner.html">Dinner</a><a href="all.html">All dishes · 11</a><a href="favourites.html">♡ Favourites</a></div><button id="pick" onclick="location.href=['salmon.html','fritters.html','ricotta.html','norma.html','mushroom.html','salad.html','quesadilla.html','plaice.html','cod.html','tray.html','haddock.html'][Math.floor(Math.random()*11)]">✦ &nbsp; Surprise me</button></div><footer>With love from Joseph · Christmas 2026</footer><div class="tile"></div></article></main>
+@media(prefers-reduced-motion:reduce){body:before{animation:none}} 
+.chef{position:relative;flex:none;line-height:0}
+.chef span{position:absolute;top:28%;left:-9%;font-size:25px;color:#be7417;opacity:0}
+.chef span:nth-of-type(2){left:96%;top:54%;font-size:31px}
+.chef span:nth-of-type(3){left:84%;top:12%;font-size:18px}
+@media(prefers-reduced-motion:no-preference){
+body:before{animation:unroll .85s both,breeze 3.8s ease-in-out .85s infinite}
+.chef{animation:arrive .85s cubic-bezier(.2,.8,.35,1.35) both}
+.chef img{transform-origin:center 80%;animation:greet 5s 1s infinite}
+.chef span{animation:spark 3s 1s infinite}
+.chef span:nth-of-type(2){animation-delay:1.4s}
+.chef span:nth-of-type(3){animation-delay:1.8s}
+.home h1{animation:sign .9s .18s backwards;transform-origin:50% 0}
+.home .grid a{animation:arrive .55s .35s backwards}
+.home .grid a:nth-child(2){animation-delay:.46s}
+.home .grid a:nth-child(3){animation-delay:.57s}
+.home .grid a:nth-child(4){animation-delay:.68s}
+}
+@keyframes unroll{from{transform:scaleY(.05)}70%{transform:scaleY(1.4)}to{transform:skewX(-5deg)}}
+@keyframes arrive{from{opacity:0;transform:translateY(22px) scale(.83)}to{opacity:1;transform:none}}
+@keyframes greet{0%,38%,100%{transform:none}10%{transform:translateY(-7px) rotate(-7deg)}22%{transform:rotate(5deg)}30%{transform:rotate(-2deg)}}
+@keyframes sign{0%{transform:rotate(-9deg);opacity:0}45%{transform:rotate(5deg)}75%{transform:rotate(-2deg)}100%{transform:none;opacity:1}}
+@keyframes spark{0%,42%,100%{opacity:0;transform:scale(.1) rotate(0)}19%{opacity:1;transform:scale(1.15) rotate(85deg)}}
+</style><body><main><article><div class="tile"></div><div class="home"><header><div class="chef"><img src="pop.webp" alt="Pop in a chef’s hat"><span aria-hidden="true">✦</span><span aria-hidden="true">✦</span><span aria-hidden="true">✦</span></div><div><small>Welcome to</small><h1>Pop’s Kitchen</h1></div></header><div class="grid"><a href="lunch.html">Lunch</a><a href="dinner.html">Dinner</a><a href="all.html">All dishes · 17</a><a href="favourites.html">♡ Favourites</a></div><button id="pick" onclick="location.href=['salmon.html','fritters.html','ricotta.html','norma.html','mushroom.html','salad.html','quesadilla.html','plaice.html','cod.html','tray.html','haddock.html','wraps.html','courgette.html','tuna.html','orzo.html','bass.html','oregano.html'][Math.floor(Math.random()*17)]">✦ &nbsp; Surprise me</button></div><footer>With love from Joseph · Christmas 2026</footer><div class="tile"></div></article></main>
 <script>
 let data={};try{data=JSON.parse(localStorage.getItem('pk-v1'))||{}}catch{}
 function save(){try{localStorage.setItem('pk-v1',JSON.stringify(data));return 'Saved on this device'}catch{return 'Changes won’t be saved'}}
