@@ -1,0 +1,12 @@
+.timer{background:#f7ead1;text-align:center;padding:8px;margin:8px 0;border-radius:10px}
+.timer b{display:block;font-size:17px}.timer output{font:bold 25px monospace;padding:0 14px;vertical-align:middle}
+.timer button,aside button{background:var(--blue);color:white;border-radius:8px;min-width:44px;font-size:16px;vertical-align:middle;margin:3px}
+.timer button:disabled{opacity:.4}
+aside{position:fixed;bottom:0;left:0;right:0;display:flex;flex-wrap:wrap;justify-content:center;z-index:4;pointer-events:none}
+aside button{pointer-events:auto;box-shadow:0 1px 6px #0004}aside .done{background:var(--red)}
+body:has(aside button:not([hidden])){padding-bottom:180px}
+#testSound{font-size:16px;text-decoration:underline}
+.tip{font:14px/1.4 Arial;margin-bottom:10px}
+.deck{align-items:start}
+.deck{overflow-y:hidden}
+.method{display:flex;justify-content:space-between;align-items:center}#gear{display:grid;place-items:center;background:#f7ead1;border-radius:50%;width:46px;height:46px}#sounds{text-align:center;max-height:90dvh}#sounds .tip{margin:12px 0}#choices button,.doneSound{display:block;width:100%;font-size:16px;border-bottom:1px solid #dfceb6;text-align:left}#choices button[aria-pressed=true]{background:#f7ead1}#choices button[aria-pressed=true]:after{content:'✓';float:right}.doneSound{background:var(--blue);color:white;text-align:center;border-radius:8px}
