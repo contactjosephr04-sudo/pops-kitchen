@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#a93923"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'})</script><title>Pop’s Kitchen • Lemon & courgette linguine</title>
+<link rel="icon" href="pop.webp">
+<style>
+*{box-sizing:border-box}
+:root{--red:#a93923;--blue:#164970;--paper:#fffaeb;--ink:#162f3a}
+body{margin:0;background:#f4e7c9;color:var(--ink);font:18px Georgia,serif}
+body:before{content:"";display:block;height:34px;background:repeating-linear-gradient(90deg,var(--red) 0 34px,var(--paper) 34px 68px);mask:radial-gradient(circle at 50% 0,black 17px,transparent 17.5px) bottom/34px 17px repeat-x,linear-gradient(black,black) top/100% 18px no-repeat}
+main{background:var(--paper);max-width:760px;margin:24px auto;padding:12px;box-shadow:0 6px 35px #66452020}
+article{border:3px double var(--blue);padding:clamp(14px,4vw,38px);text-align:center}
+.tile{height:22px;background:radial-gradient(circle,#c77929 12%,transparent 13%) center/22px 22px,conic-gradient(from 45deg,var(--blue) 25%,transparent 0 50%,var(--blue) 0 75%,transparent 0) center/22px 22px;border-block:1px solid var(--blue)}
+header{display:flex;align-items:center;justify-content:center;gap:16px;margin:22px 0}
+img{width:clamp(112px,22vw,164px);height:auto}
+h1,h2,p{margin:0}h1{font-size:clamp(44px,7vw,78px);font-weight:700;letter-spacing:-.065em;color:var(--red);line-height:.98}
+small,button,a,label{font:bold 13px Arial,sans-serif}
+small,label{display:block;text-transform:uppercase;font-size:11px;letter-spacing:.16em;color:var(--blue);margin:8px 0}
+button,a{color:var(--blue);cursor:pointer;border:0;background:transparent;min-height:44px;padding:10px;text-decoration:none}
+nav{display:flex;justify-content:center;border-block:1px solid var(--blue);margin-bottom:24px}
+nav button{flex:1;padding:6px 2px}
+nav button[aria-pressed=true],a{background:var(--blue);color:white}
+button:hover{color:var(--red);background:#f7ead1}
+.row{display:flex;align-items:center;border-bottom:1px dotted #a28e6a}
+.dish{flex:1;text-align:left;padding:17px 0;font: bold clamp(21px,3.7vw,28px) Georgia,serif;color:var(--ink)}
+em{display:block;font:italic 16px/1.4 Georgia,serif;color:#65543d;margin-top:5px}
+.heart{color:var(--red);font:28px Georgia;width:46px}
+#pick{margin:20px 0 8px;color:var(--red);border:1px solid;border-radius:26px;padding-inline:22px}
+footer{font:italic 18px Georgia;color:var(--blue);padding:14px 0 24px}
+dialog{width:min(430px,94%);border:4px double var(--blue);padding:24px;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:#0b2636a8}
+#close{float:right;font-size:24px}h2{color:var(--red);font-size:32px}
+blockquote{margin:20px 0;font:italic 20px/1.4 Georgia;color:var(--blue)}
+textarea{width:100%;background:none;border:1px solid #bca885;padding:10px;font:16px Georgia;resize:vertical}
+a{display:inline-flex;align-items:center;margin-top:16px}#status{font:13px Arial}
+@media(max-width:600px){main{margin:8px auto;padding:6px}header{flex-direction:column;gap:0;margin:12px 0 20px}small{font-size:10px}nav button{font-size:12px}article{padding:12px}.dish{padding:12px 0}body:before{height:29px}}
+ 
+a{background:none;color:var(--blue);display:inline-flex;align-items:center;justify-content:center}
+.home header{flex-direction:column;gap:6px}.home img{width:clamp(132px,24vh,212px)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:460px;margin:auto}
+.grid a{font: bold 23px Georgia;background:var(--blue);color:white;border-radius:6px;min-height:65px}
+.grid a:nth-child(2){background:var(--red)}.grid a:nth-child(n+3){background:none;border:1px solid var(--blue);color:var(--blue);font-size:18px}
+nav{justify-content:space-around;flex-wrap:wrap}nav a{padding:7px}
+.dish{display:block;color:var(--ink);min-width:0}
+h2,.dish{overflow-wrap:anywhere}
+h3{color:var(--red);border-bottom:1px dotted;padding-bottom:7px;margin-bottom:6px}
+section{text-align:left;line-height:1.5}
+label{display:flex;align-items:center;min-height:44px;gap:10px;font:18px Georgia;letter-spacing:0;text-transform:none;margin:0}
+input{accent-color:var(--blue);width:20px;height:20px;flex:none}label:has(:checked){opacity:.6;text-decoration:line-through}
+ol{padding-left:28px}li{padding:0 0 15px 5px}li::marker{font-weight:bold;color:var(--red)}
+textarea{width:100%;font-size:17px}button[aria-pressed=true]{color:var(--red)}
+[hidden]{display:none!important}#save{font-size:16px}#pick{display:inline-block}
+@media(max-width:380px){h1{font-size:37px}.grid a:nth-child(n+3){font-size:16px}}
+.portions{background:#f7ead1;padding:10px;border-block:1px solid #ad8a57}.portions label{justify-content:center;font:bold 19px Georgia;min-height:34px}.portions button,.portions select{background:var(--blue);color:white;border-radius:6px;min-width:46px;height:46px;font: bold 20px Arial;vertical-align:middle}.portions select{background:white;color:var(--blue);margin:0 8px;font-size:16px;padding:0 6px}.portions button:disabled{opacity:.45}.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}.card{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}.photo{width:100%;aspect-ratio:1.06;background-image:url(mintlinguine.webp);background-size:206% 309%;background-origin:content-box;border-radius:8px}.card strong{display:block;font-size:22px;color:var(--red);margin:10px 0 4px}.controls{display:flex;align-items:center;justify-content:space-between;margin:12px 0 18px;font:14px Arial;text-align:center;gap:4px}.controls button{background:var(--blue);color:white;border-radius:6px;font-size:16px;min-width:74px}.controls button:disabled{opacity:.42}.deck{max-width:490px;margin:auto}.controls{max-width:490px;margin-inline:auto}</style><link rel="stylesheet" href="timer.css"><body><main><article><div class="tile"></div><nav><a href="index.html">Home</a><a href="lunch.html">Lunch</a><a href="dinner.html">Dinner</a><a href="favourites.html">Favourites</a></nav><small><span id="yield" aria-live="polite">Serves 3</span> · 20 mins</small><h2>Lemon & courgette linguine</h2><button id="save" data-f="22"></button><blockquote>“One for pasta night, Pop. The trick is hanging on to a mug of pasta water.” — Joseph</blockquote><div class="portions" data-kind="mintlinguine"><label for="count">How many are eating?</label><button aria-label="One fewer person">−</button><select id="count"><option value="1" >1 person</option><option value="2" >2 people</option><option value="3" selected>3 people</option><option value="4" >4 people</option><option value="5" >5 people</option><option value="6" >6 people</option><option value="7" >7 people</option><option value="8" >8 people</option><option value="9" >9 people</option><option value="10" >10 people</option><option value="11" >11 people</option><option value="12" >12 people</option></select><button aria-label="One more person">+</button></div><section><h3>Ingredients</h3><label><input type="checkbox">225 g dried linguine</label><label><input type="checkbox">450 g courgettes</label><label><input type="checkbox">18 ml olive oil</label><label><input type="checkbox">9 g fresh mint leaves</label><label><input type="checkbox">3 g finely grated lemon zest</label><label><input type="checkbox">30 ml lemon juice</label><label><input type="checkbox">45 g Parmesan</label><label><input type="checkbox">Salt and black pepper</label><h3 class="method">Method<button id="gear" aria-label="Timer settings" aria-haspopup="dialog"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M10 2h4l.6 2.6 2 .9 2.4-1.3 2.8 3-1.4 2.3.7 2 2 .5v3l-2.8.6-1 1.7.8 2.2-3.1 2-2-1.7-2 .2-1 2H9l-.6-2.5-2-.9-2.4 1-2-3 1.6-2-.5-2-2-.7V9l2.7-.6 1-1.6-.7-2.1 3-2 2 1.6z"/></svg></button></h3><dialog id="sounds" aria-labelledby="soundTitle"><h2 id="soundTitle">Timer sound</h2><p class="tip">Tap a sound to hear it and select it for all recipes on this device.</p><div id="choices"></div><p class="tip" id="choiceStatus" aria-live="polite"></p><form method="dialog"><button class="doneSound">Done</button></form></dialog><p class="tip">Keep this recipe open and media volume up. Adjust by 30 seconds with − or +. Tap a running timer to return to its step.</p><small>Swipe left or tap Next · AI illustrations</small><div class="deck" tabindex="0" aria-label="Cooking steps"><div class="card"><div class="photo" style="background-position:0% 0%"></div><strong>Pasta first</strong><p>Boil the linguine in salted water until just tender. Follow the pack time and adjust the timer to match. Save a mug of cooking water before draining.</p></div><div class="card"><div class="photo" style="background-position:100% 0%"></div><strong>Cut fine strips</strong><p>While the pasta cooks, trim the courgettes. Slice lengthways into thin planks and then into matchsticks. Grate the Parmesan.</p></div><div class="card"><div class="photo" style="background-position:0% 50%"></div><strong>Hot pan</strong><p>When the pasta has 4 minutes left, heat most of the oil in a wide pan. Fry the courgettes for 4 minutes, tossing often.</p></div><div class="card"><div class="photo" style="background-position:100% 50%"></div><strong>Add the aromatics</strong><p>Finely slice the mint and fold into the courgettes with the lemon zest. Take off the heat.</p></div><div class="card"><div class="photo" style="background-position:0% 100%"></div><strong>Toss until glossy</strong><p>Add the drained linguine, most of the Parmesan and a splash of pasta water. Toss vigorously and add lemon juice to taste.</p></div><div class="card"><div class="photo" style="background-position:100% 100%"></div><strong>Finished product</strong><p>Twirl into warm bowls. The green strips should curl around the pasta. Finish with Parmesan, pepper and the remaining oil.</p></div></div><div class="controls"><button id="back">‹ Back</button><b id="progress" aria-live="polite">Step 1 of 5</b><button id="forward">Next ›</button></div><label for="notes">Pop’s own notes</label><textarea id="notes" rows="3" data-i="22"></textarea><p id="status"></p></section><small>Adapted from Jamie Oliver · Courgette lemon linguine</small><a href="dinner.html">← Back to dinner</a><footer>With love from Joseph · Christmas 2026</footer><div class="tile"></div></article></main>
+<script>
+let data={};try{data=JSON.parse(localStorage.getItem('pk-v1'))||{}}catch{}
+function save(){try{localStorage.setItem('pk-v1',JSON.stringify(data));return 'Saved on this device'}catch{return 'Changes won’t be saved'}}
+function draw(){
+document.querySelectorAll('[data-f]').forEach(b=>{
+let on=!!data['f'+b.dataset.f];b.setAttribute('aria-pressed',on);b.textContent=(on?'♥':'♡')+(b.id==='save'?(on?' Saved to favourites':' Add to favourites'):'');
+if(document.querySelector('#empty'))b.parentElement.hidden=!on
+})
+let e=document.querySelector('#empty');if(e)e.hidden=!!document.querySelector('.row:not([hidden])')
+}
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{let k='f'+b.dataset.f;data[k]=!data[k];save();draw()})
+draw()
+let n=document.querySelector('textarea');if(n){let k='n'+n.dataset.i;n.value=data[k]||'';n.oninput=()=>{data[k]=n.value;document.querySelector('#status').textContent=save()}}
+</script><script src="portions.js"></script><script src="cook.js"></script><script src="timer.js"></script></body></html>
