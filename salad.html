@@ -66,4 +66,4 @@ let e=document.querySelector('#empty');if(e)e.hidden=!!document.querySelector('.
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{let k='f'+b.dataset.f;data[k]=!data[k];save();draw()})
 draw()
 let n=document.querySelector('textarea');if(n){let k='n'+n.dataset.i;n.value=data[k]||'';n.oninput=()=>{data[k]=n.value;document.querySelector('#status').textContent=save()}}
-</script><script src="portions.js"></script><script src="cook.js"></script></body></html>
+</script><script src="portions.js"></script><script src="cook.js"></script><script src="photos.js"></script></body></html>
