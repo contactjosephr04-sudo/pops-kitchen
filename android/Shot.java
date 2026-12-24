@@ -1,11 +1,11 @@
-package uk.joseph.popscamera;
+package uk.joseph.popskitchenfamily;
 import android.content.*;
 import android.net.Uri;
 import android.os.ParcelFileDescriptor;
 import android.database.Cursor;
 import java.io.*;
 public class Shot extends ContentProvider {
- static final Uri URI=Uri.parse("content://uk.joseph.popscamera.shot/dish.jpg");
+ static final Uri URI=Uri.parse("content://uk.joseph.popskitchenfamily.shot/dish.jpg");
  public boolean onCreate(){return true;}
  public String getType(Uri uri){return "image/jpeg";}
  public ParcelFileDescriptor openFile(Uri uri,String mode)throws FileNotFoundException{

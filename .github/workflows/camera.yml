@@ -23,15 +23,15 @@ jobs:
           aapt2 compile --dir res -o resources.zip
           aapt2 link -o base.apk -I "$SDK" --manifest AndroidManifest.xml resources.zip
           javac -source 8 -target 8 -classpath "$SDK" -d compiled *.java
-          d8 --lib "$SDK" --min-api 26 --output dex compiled/uk/joseph/popscamera/*.class
+          d8 --lib "$SDK" --min-api 26 --output dex compiled/uk/joseph/popskitchenfamily/*.class
           zip -j base.apk dex/classes.dex
           zipalign -f 4 base.apk aligned.apk
           export PASS=$(openssl rand -hex 32)
-          keytool -genkeypair -alias camera -keyalg RSA -keysize 3072 -validity 10000 -keystore "$RUNNER_TEMP/camera.p12" -storepass:env PASS -dname "CN=Pops Kitchen Camera"
-          apksigner sign --ks "$RUNNER_TEMP/camera.p12" --ks-pass env:PASS --out Pops-Kitchen-Camera.apk aligned.apk
-          apksigner verify --verbose Pops-Kitchen-Camera.apk
+          keytool -genkeypair -alias camera -keyalg RSA -keysize 3072 -validity 10000 -keystore "$RUNNER_TEMP/camera.p12" -storepass:env PASS -dname "CN=Pops Kitchen"
+          apksigner sign --ks "$RUNNER_TEMP/camera.p12" --ks-pass env:PASS --out Pops-Kitchen-Family.apk aligned.apk
+          apksigner verify --verbose Pops-Kitchen-Family.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Pops-Kitchen-Camera
-          path: android/Pops-Kitchen-Camera.apk
+          name: Pops-Kitchen-Family
+          path: android/Pops-Kitchen-Family.apk
           if-no-files-found: error

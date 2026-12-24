@@ -1,4 +1,4 @@
-package uk.joseph.popscamera;
+package uk.joseph.popskitchenfamily;
 import android.app.Activity;
 import android.content.*;
 import android.net.Uri;
