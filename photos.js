@@ -9,15 +9,13 @@
     <style>
     #pop-photo{border-block:3px double var(--blue);text-align:center;margin:24px auto;padding:16px 0;max-width:490px}
     #pop-photo h3{margin:0 0 12px;text-align:center}
-    #pop-photo p,#pop-photo summary{font:16px/1.45 Georgia,serif;margin:8px auto;overflow-wrap:anywhere}
+    #pop-photo p:empty{display:none}
+    #pop-photo p{font:16px/1.45 Georgia,serif;margin:8px auto;overflow-wrap:anywhere}
     #pop-photo button{font:bold 17px Georgia,serif;min-height:46px;background:var(--blue);color:white;border-radius:24px;padding:10px 16px;margin:5px 2px;border:0}
     #pop-photo button.primary{background:var(--red)}
     #pop-photo button:disabled{opacity:.55}
-    #pop-photo summary{cursor:pointer;color:var(--blue);text-decoration:underline}
     #pop-photo img{display:block;max-width:100%;max-height:55vh;margin:10px auto;border-radius:10px}
     #pop-photo [hidden]{display:none!important}
-    #pop-photo input[type=password]{width:95%;height:44px;font-size:16px}
-    #pop-photo details{margin-top:12px}
     </style>
     <h3>Pop’s finished dish</h3>
     <img id="plated" alt="Your photo of the finished dish" hidden>
@@ -29,7 +27,7 @@
       <input hidden type="file" id="choose" accept="image/*">
     </div>
     <div id="reviewPhoto" hidden>
-      <p>Preview · Check your photo before saving.</p>
+      <p>Preview</p>
       <button id="keepPhoto" class="primary">Upload photo</button>
       <button id="again">Retake</button>
       <button id="another">Choose another</button>
@@ -37,7 +35,7 @@
     <button hidden id="cancelPhoto">Cancel</button>
     <p role="status" id="photoMessage"></p>
     <div id="legacy" hidden><p>This version of the app can’t open the camera. Copy this recipe link into Chrome and tap Upload an image there.</p><button id="copyRecipe">Copy recipe link</button><p id="recipeURL"></p></div>
-    <div id="extras"></div>`
+`
   anchor.before(box)
   const el = id => box.querySelector('#'+id)
   const say = text => el('photoMessage').textContent = text
@@ -54,7 +52,7 @@
     el('plated').hidden = !src
     if (src) el('plated').src = src
     else el('plated').removeAttribute('src')
-    el('extras').hidden = view !== 'startPhoto'
+
   }
   function readWrite(key, value) {
     return new Promise((resolve,reject) => {
@@ -125,17 +123,10 @@
   const api = 'https://api.github.com/repos/'+repo
   const path = '/contents/dishes/'+recipe+'.jpg'
   let account = null
-  const destination = () => (saved ? 'Replaces the current photo. ' : '') +
-    (account ? 'Saves here and syncs to the private GitHub album.' : 'Saves only on this device.')
+  const destination = () => saved ? 'This will replace your previous photo.' : ''
   function home() {
     mode('startPhoto')
-    say(saved ? 'Saved '+new Date(saved.time).toLocaleDateString('en-GB')+
-      (saved.pending ? ' · Awaiting sync' : saved.sha ? ' · Synced copy' : ' · On this device') :
-      account ? 'Private photo sync connected.' : 'Keep a photo here for next time. Saved on this device.')
-    el('syncNow').hidden = !account
-    el('sendLocal').hidden = !(account && saved && !saved.pending && !saved.sha)
-    el('connectBox').hidden = !!account
-    el('disconnect').hidden = !account
+    say(saved ? 'Saved '+new Date(saved.time).toLocaleDateString('en-GB') : '')
   }
   async function request(token, suffix, body) {
     const controller = new AbortController()
@@ -159,16 +150,10 @@
     if (info.private !== true || info.full_name.toLowerCase() !== repo || info.archived) throw Error()
     return info.id
   }
-  async function credential(token) {
-    const key = await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt'])
-    const iv = crypto.getRandomValues(new Uint8Array(12))
-    const encrypted = await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(token))
-    return {key,iv,encrypted,id:await verify(token)}
-  }
   async function sync() {
     if (!account) return
     lock(true)
-    say('Checking the private album…')
+    say('')
     try {
       const {key,iv,encrypted,id} = account
       const token = new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv},key,encrypted))
@@ -181,7 +166,6 @@
         photo = {...saved,pending:false,sha:result.content.sha}
       } else if (saved && !saved.sha) {
         home()
-        say('Saved only here. Tap Sync this photo to send it to your album.')
         return
       } else if (remote && remote.sha !== saved?.sha) {
         const content = remote.content.replace(/\s/g,'')
@@ -197,57 +181,13 @@
         saved = photo
       }
       home()
-      if (!remote && !photo && saved) say('Photo kept here. No copy found in the private album.')
     } catch {
       home()
-      say((saved ? 'Photo kept here. ' : '')+'Couldn’t sync. Check your connection or reconnect the private album. Retry when online.')
+      say(saved ? 'Saved on this device.' : '')
     } finally { lock(false) }
   }
   async function setup() {
-    el('extras').innerHTML = `<button id="sendLocal" hidden>Sync this photo</button>
-      <details><summary>Private photo sync</summary>
-      <div id="connectBox"><p>Optional family setup · Use a private GitHub repository called ${repo} with a README. On each trusted device, use a fine-grained token for only that repository with Contents read and write.</p>
-      <p>This site remembers the token on this device. Only connect on a trusted device and site. Photos are kept in GitHub history even after replacement.</p>
-      <input id="photoKey" aria-label="Private album token" placeholder="Fine-grained token" type="password" autocomplete="off" spellcheck="false">
-      <button id="connectPhoto">Connect private album</button></div>
-      <button id="syncNow" hidden>Refresh or retry sync</button><button hidden id="disconnect">Disconnect this device</button>
-      <p id="syncMessage" role="status"></p></details>`
     account = await readWrite('_account')
-    el('connectPhoto').onclick = async () => {
-      const token = el('photoKey').value.trim()
-      el('photoKey').value = ''
-      const status = el('syncMessage')
-      if (!/^github_pat_[a-zA-Z0-9_]+$/.test(token)) { status.textContent = 'Use a fine-grained token for the dedicated private album.'; return }
-      lock(true)
-      status.textContent = 'Checking album privacy…'
-      try {
-        const data = await credential(token)
-        await readWrite('_account',data)
-        account = data
-        status.textContent = ''
-        home()
-        await sync()
-      } catch { status.textContent = 'Connection failed. Check the album is private and the token has access.' }
-      finally { lock(false) }
-    }
-    el('disconnect').onclick = async () => {
-      try {
-        await readWrite('_account',null)
-        account = null
-        home()
-        say('Disconnected. Saved photos remain on this device and in GitHub.')
-      } catch { say('Couldn’t disconnect. Try again.') }
-    }
-    el('syncNow').onclick = sync
-    el('sendLocal').onclick = async () => {
-      if (!confirm('Upload this photo to the private album and replace any previous photo for this dish?')) return
-      try {
-        const photo = {...saved,pending:true}
-        await readWrite(recipe,photo)
-        saved = photo
-        await sync()
-      } catch { say('Couldn’t save. Try again.') }
-    }
     window.addEventListener('online',() => {
       if (account && saved?.pending && !busy && !el('startPhoto').hidden) sync()
     })
